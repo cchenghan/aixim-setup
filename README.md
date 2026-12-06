@@ -43,7 +43,7 @@ go build -o AIXIM-Setup .
 在 macOS 上构建两个平台的发行 ZIP 和源码包：
 
 ```sh
-./scripts/build.sh
+bash scripts/build.sh
 ```
 
 Windows 也可自行生成 GUI 可执行文件：
