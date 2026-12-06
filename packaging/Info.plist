@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleIdentifier</key><string>cc.aixim.setup</string>
+  <key>CFBundleName</key><string>AIXIM Setup</string>
+  <key>CFBundleDisplayName</key><string>AIXIM 配置工具</string>
+  <key>CFBundleExecutable</key><string>AIXIM-Setup</string>
+  <key>CFBundleIconFile</key><string>AIXIM.icns</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleShortVersionString</key><string>0.2.0</string>
+  <key>CFBundleVersion</key><string>2</string>
+  <key>LSMinimumSystemVersion</key><string>13.0</string>
+  <key>NSHighResolutionCapable</key><true/>
+  <key>NSLocalNetworkUsageDescription</key><string>配置窗口在本机回环地址与配置工具通信。</string>
+  <key>NSAppleEventsUsageDescription</key><string>点击“打开客户端”后，可在终端中启动已安装的命令行客户端。</string>
+</dict>
+</plist>
