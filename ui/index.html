@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>AIXIM 配置工具</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main class="window">
+    <header class="header">
+      <h1><span>AIXIM</span> 配置工具</h1>
+      <button id="detect" class="quiet" type="button">重新检测</button>
+    </header>
+    <form id="configuration" autocomplete="off">
+      <fieldset>
+        <legend>客户端</legend>
+        <div class="clients">
+          <label class="client">
+            <input type="radio" name="client" value="codex">
+            <span><strong>Codex</strong><small id="codex-detail">检测中…</small></span>
+          </label>
+          <label class="client">
+            <input type="radio" name="client" value="claude">
+            <span><strong>Claude Code</strong><small id="claude-detail">检测中…</small></span>
+          </label>
+        </div>
+        <div id="install-row" class="inline-action" hidden>
+          <p id="install-hint"></p>
+          <button id="install" type="button" class="secondary">打开官方下载页</button>
+        </div>
+      </fieldset>
+
+      <fieldset id="location-section" hidden>
+        <legend>配置位置</legend>
+        <p id="environment-detail" class="hint"></p>
+        <div class="location-summary">
+          <strong id="location-state"></strong>
+          <p id="location-reason" class="hint" hidden></p>
+          <p id="location-launch-hint" class="hint" hidden></p>
+          <ul id="location-warnings" class="location-warnings" hidden></ul>
+          <dl id="location-details" class="location-details" hidden>
+            <div><dt>目标文件</dt><dd><code id="location-path"></code></dd></div>
+            <div id="resolved-row" hidden><dt>实际解析路径</dt><dd><code id="location-resolved"></code></dd></div>
+            <div><dt>来源</dt><dd id="location-source"></dd></div>
+            <div id="evidence-row" hidden><dt>判据</dt><dd id="location-evidence"></dd></div>
+            <div><dt>文件状态</dt><dd id="location-exists"></dd></div>
+            <div id="restore-row" hidden><dt>恢复点</dt><dd>此位置有可恢复配置</dd></div>
+          </dl>
+        </div>
+        <ul id="target-candidates" class="target-candidates" hidden></ul>
+        <div class="location-actions">
+          <button id="browse-target" type="button" class="secondary">选择文件夹</button>
+          <button id="reset-target" type="button" class="quiet" hidden>重置为自动检测</button>
+        </div>
+        <details id="manual-target-details" class="manual-target">
+          <summary>手动输入路径（备用）</summary>
+          <div class="manual-target-row">
+            <label for="target-path">绝对文件或目录路径</label>
+            <div class="key-row">
+              <input id="target-path" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="粘贴绝对路径">
+              <button id="use-path" type="button" class="secondary">使用此路径</button>
+            </div>
+          </div>
+        </details>
+      </fieldset>
+
+      <div id="key-section" class="field" hidden>
+        <label for="key">AIXIM API Key</label>
+        <div class="key-row">
+          <input type="password" id="key" placeholder="粘贴 API Key" autocomplete="off" autocapitalize="none" spellcheck="false">
+          <button id="check" class="secondary" type="button">检查可用模型</button>
+        </div>
+        <small class="hint">只读取此密钥可用的模型，无需发起生成。</small>
+      </div>
+
+      <div id="model-section" class="field" hidden>
+        <label for="model">默认模型</label>
+        <select id="model" disabled><option value="">请先检查可用模型</option></select>
+        <small class="hint" id="endpoint">服务地址 <code>https://api.aixim.cc</code></small>
+      </div>
+
+      <div id="apply-section" class="apply" hidden>
+        <p class="hint">应用将切换所选客户端的服务商。当前设置会先备份。</p>
+        <button id="apply" type="submit" disabled>应用配置</button>
+      </div>
+      <div id="result" class="result" hidden>
+        <div class="result-actions">
+          <button id="open" class="secondary" type="button" hidden>打开客户端</button>
+          <button id="restore" class="quiet" type="button" hidden>恢复上次配置</button>
+        </div>
+        <div id="restore-confirm" class="inline-action" hidden>
+          <p>要恢复所选客户端的上次配置吗？</p>
+          <div class="result-actions">
+            <button id="restore-yes" class="secondary" type="button">确认恢复</button>
+            <button id="restore-no" class="quiet" type="button">取消</button>
+          </div>
+        </div>
+      </div>
+    </form>
+    <p id="status" class="status" role="status" aria-live="polite">正在检测客户端…</p>
+  </main>
+</body>
+</html>
