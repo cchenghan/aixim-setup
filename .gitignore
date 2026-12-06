@@ -1,0 +1,5 @@
+/dist/
+/AIXIM-Setup
+/AIXIM-Setup.exe
+*.test
+.DS_Store
